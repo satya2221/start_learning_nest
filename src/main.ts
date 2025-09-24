@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 
 async function bootstrap() {
@@ -21,6 +22,9 @@ async function bootstrap() {
     forbidNonWhitelisted: true, // Ketika FE ngirim field diluar DTO maka akan lngsung badrequest
     transform: true, //Auto transform dari string ke number misalnya
   }));
-  await app.listen(process.env.PORT ?? 3000);
+
+  const configService = app.get(ConfigService);
+  const port = configService.get<number>('PORT'); 
+  await app.listen(port ?? 3000);
 }
 bootstrap();
