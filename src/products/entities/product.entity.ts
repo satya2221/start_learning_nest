@@ -4,10 +4,11 @@ export enum ProductCategory {
       GADGETS = "GAJET",
 }
 export class Product {
-id: number;
-name: string;
-brand: string;
-price: number;
-quantity: number;
-category: ProductCategory;
+      id: number;
+      name: string;
+      brand: string;
+      price: number;
+      quantity: number;
+      category: ProductCategory;
+      salePrice?: number;
 }
